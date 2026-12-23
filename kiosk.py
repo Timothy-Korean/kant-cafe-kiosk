@@ -71,6 +71,14 @@ while True:
         for carts in cart:
             print(f"{carts["name"]} x {carts["count"]}")
             total_amount = carts["price"]*carts["count"]
+            
             print(f"합계: {total_amount}")
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
+
+        if total_amount > 10000:
+            actual_amount = total_amount*0.9
+            save_amount = total_amount*0.1
+            print(f"할인: -{save_amount}")
+            print(f"결제 금액: {actual_amount}")
+            break
