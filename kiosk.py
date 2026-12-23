@@ -9,6 +9,7 @@ menus = [
 ]
 
 cart = []  # 주문 내역을 담을 리스트
+selected = 0
 
 print("=== 카페 키오스크 ===")
 
@@ -25,9 +26,17 @@ while True:
 
     if choice == 0:
         break
-
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
-    selected = None
+
+    else:
+        choice = selected
+    
+    for menu in menus:
+        if choice == menu["id"]:
+            print(f"메뉴 번호 {selected}")
+        else:
+            selected = None
+
 
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
