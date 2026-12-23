@@ -12,7 +12,6 @@ cart = [
 
 ]
      # 주문 내역을 담을 리스트
-total_amount = 0
 
 
 print("=== 카페 키오스크 ===")
@@ -61,21 +60,17 @@ while True:
 
     cart.append({"name": menu["name"], "price": menu["price"], "count": choice})
 
-
-    #print(f"{menu["id"]}. {menu["name"]} - {menu["price"]}원")
-
-    print("=== 영수증 ===")
-    print(cart)
-
-    for carts in cart:
-        print(f"{carts["name"]} x {carts["count"]}")
-
-
 # TODO 7. cart가 비어 있으면 "주문 내역이 없습니다."를 출력하세요.
 #         비어 있지 않으면 for문으로 영수증을 출력하면서 합계를 계산하세요.
 
+    print("=== 영수증 ===")
+
     if len(cart) <= 0:
         print("주문 내역이 없습니다.")
-
+    else:
+        for carts in cart:
+            print(f"{carts["name"]} x {carts["count"]}")
+            total_amount = carts["price"]*carts["count"]
+            print(f"합계: {total_amount}")
 
 # TODO 8. 합계가 10,000원 이상이면 10% 할인한 뒤 결제 금액을 출력하세요.
