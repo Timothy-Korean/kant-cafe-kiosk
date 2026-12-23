@@ -26,24 +26,27 @@ while True:
 
     if choice == 0:
         break
+    
     # TODO 3. for문과 if문으로 choice와 id가 같은 메뉴를 찾아 selected에 저장하세요.
-
-    else:
-        choice = selected
+    
+    selected = None
     
     for menu in menus:
-        if choice == menu["id"]:
-            print(f"메뉴 번호 {selected}")
-        else:
-            selected = None
-
-
+        if menu["id"] == choice: 
+            selected = menu["id"]
+            
     # TODO 4. 메뉴를 찾지 못했다면 "없는 메뉴입니다. 다시 선택해주세요."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요. (힌트: continue)
 
-    # TODO 5. 수량을 입력받으세요.
+    if selected is None:
+        print("없는 메뉴입니다. 다시 선택해주세요.")
+        break
+
+    # TODO 5. 수량을 입력받으세요. -> choice를 써서 진행
     #         1보다 작으면 "수량은 1개 이상이어야 합니다."를 출력하고
     #         메뉴 번호 입력으로 돌아가세요.
+
+    print()
 
     # TODO 6. 메뉴 이름, 가격, 수량을 딕셔너리로 만들어 cart에 추가하세요.
     #         (힌트: cart.append({"name": ..., "price": ..., "count": ...}))
